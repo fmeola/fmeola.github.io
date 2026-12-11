@@ -7,7 +7,6 @@ experience:
       role:
         es: Profesor Asociado - ITBA
         en: Associate Professor - ITBA
-      emoji: 👨🏻‍🏫
       description:
         es: Cursos de grado
         en: Undergraduate courses
@@ -23,7 +22,6 @@ experience:
     - role:
         es: Full Stack Sr. Software Engineer
         en: Full-Stack Sr. Software Engineer
-      emoji: 👨🏻‍💻
       description:
         es: Desarrollo de un sistema de gestión integral para farmacias y grupos farmacéuticos que provee funciones para el manejo administrativo, contable y de gestión de compras y ventas.
         en: Development of an integral management system for pharmacies and pharmaceutical groups that provides functions for administrative, accounting and purchasing and sales management.

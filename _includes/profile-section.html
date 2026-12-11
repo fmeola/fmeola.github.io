@@ -1,24 +1,30 @@
 <section class="section">
+  {% capture external_arrow %}
+    <svg class="external-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M5 19 19 5M6 5h13v13"></path>
+    </svg>
+  {% endcapture %}
   {% assign languages = "es,en" | split: "," %}
   {% for language in languages %}
-    <div class="lang-{{ language }}" lang="{{ language }}">
-      <h2>{{ include.section.title[language] | escape }}</h2>
+    <div class="section-inner lang-{{ language }}" lang="{{ language }}">
+      <h2><span aria-hidden="true">//</span> {{ include.section.title[language] | escape }}</h2>
       <ul class="list">
         {% for item in include.section.items %}
-          <li class="{% if item.role %}card{% endif %}{% if item.url %} linked-item{% endif %}">
+          <li class="{% if item.role %}position{% else %}degree{% endif %}">
             {% if item.url %}<a class="item-link" href="{{ item.url | escape }}" target="_blank" rel="noopener">{% endif %}
               {% if item.role %}
-                <div class="role">{{ item.role[language] | escape }} <span class="role-emoji" aria-hidden="true">{{ item.emoji }}</span></div>
+                <h3>{{ item.role[language] | escape }}{% if item.url %}&nbsp;{{ external_arrow | strip }}{% endif %}</h3>
                 <p class="desc">{{ item.description[language] | escape }}</p>
                 {% if item.courses %}
-                  <ul class="course-list desc">
+                  <ul class="course-list">
                     {% for course in item.courses[language] %}
                       <li>{{ course | escape }}</li>
                     {% endfor %}
                   </ul>
                 {% endif %}
               {% else %}
-                {{ item.label[language] | escape }}
+                <span>{{ item.label[language] | escape }}</span>
+                {% if item.url %}{{ external_arrow }}{% endif %}
               {% endif %}
             {% if item.url %}</a>{% endif %}
           </li>
